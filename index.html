@@ -278,9 +278,9 @@ let EFS='buffer';
 // ---------- end frame: shared lockup, two ways in
 function makeEF(style,lines){style=style||EFS;
  const el=document.createElement('div');el.className='ef ef2';
- const lk0=lines?`<span class="lk2 st"><span class="wl">${esc(lines[0])}<span class="dotc"></span></span><span class="r2"><span class="wb">${esc(lines[1])}</span><span class="pdot"></span></span></span>`:`<span class="lk2"><span class="wl">Worth the</span> <span class="wb">wait</span><span class="pdot"></span></span>`;
+ const lk0=lines?`<span class="lk2"><span class="wl">${esc(lines[0])}</span> <span class="wb">${esc(lines[1])}</span> <span class="wl wl2" style="margin-inline-start:.22em">${esc(lines[2])}</span><span class="pdot"></span></span>`:`<span class="lk2"><span class="wl">Worth the</span> <span class="wb">wait</span><span class="pdot"></span></span>`;
  el.innerHTML=lk0+`<div class="sub">${esc(T.ft)}</div><img class="bmw" src="${BMW}"><div class="leg">${esc(T.leg)}</div><div class="fx"></div>`;
- const fx=el.querySelector('.fx'),pd=el.querySelector('.pdot'),wl=el.querySelector('.wl'),wb=el.querySelector('.wb'),lk=el.querySelector('.lk2');
+ const fx=el.querySelector('.fx'),pd=el.querySelector('.pdot'),wl=el.querySelector('.wl'),wb=el.querySelector('.wb'),w2=el.querySelector('.wl2'),lk=el.querySelector('.lk2');
  const sub=el.querySelector('.sub'),bm=el.querySelector('.bmw'),lg=el.querySelector('.leg');
  if(style==='buffer')fx.innerHTML='<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="6"/><circle class="arc" cx="50" cy="50" r="40" fill="none" stroke="#1C69D4" stroke-width="6" stroke-linecap="round" pathLength="100" stroke-dasharray="20 100"/><circle class="core" cx="50" cy="50" r="0" fill="#1C69D4"/></svg>';
  if(style==='typing')fx.innerHTML='<i class="td"></i><i class="td"></i><i class="td"></i>';
@@ -302,7 +302,7 @@ function makeEF(style,lines){style=style||EFS;
     const sx=x0+i*(ds+gap)+ds/2,sy=cy;const x=sx+(tx-sx)*m,y=sy+(ty-sy)*m-hop*(1-m);
     d.style.cssText=`position:absolute;width:${ds2}px;height:${ds2}px;border-radius:50%;background:#1C69D4;left:${x-ds2/2}px;top:${y-ds2/2}px;opacity:${i===0?1:1-m}`});
    dotS=m>=1?1:0;wL=ease((k-1.35)/0.5);wB=ease((k-1.55)/0.5)}
-  word(wl,wL);word(wb,wB);pd.style.transform=`scale(${dotS})`;
+  word(wl,wL);word(wb,wB);if(w2)word(w2,wB);pd.style.transform=`scale(${dotS})`;
   const f2=ease((k-2.3)/0.5);[sub,bm,lg].forEach(x=>x.style.opacity=f2)};
  return el}
 // ---------- bubbles
@@ -317,13 +317,13 @@ const FILMS={
    {t0:10.8,t1:13.7,ty:.5,side:'out',x:90,y:40,ry:-10,rx:6,rz:-2,dy:3,time:'4:20 PM',msg:'Cool!'},
    {t0:17.0,t1:22.6,ty:.45,side:'in',x:8,y:26,ry:10,rx:6,rz:2,dy:2.5,time:'4:52 PM',msg:'Coming back now!'},
    {t0:18.8,t1:22.6,ty:.5,side:'out',x:90,y:40,ry:-10,rx:6,rz:-2,dy:3,time:'4:52 PM',msg:'Take your time.'}]},
- P1:{bubbles:[
+ P1:{endAt:23.1,bubbles:[
    {t0:3.3,t1:7.9,ty:.55,side:'in',x:7,y:18,ry:8,rx:4,rz:-2,dy:3,time:'3:10 PM',msg:'Done shopping. How long does the car need?'},
    {t0:5.1,t1:7.9,ty:.5,side:'out',x:88,y:36,ry:-14,rx:6,rz:-4,dy:3,dx:-1,time:'3:11 PM',msg:'About 25 mins.'},
-   {t0:10.0,t1:14.9,ty:.4,side:'in',x:7,y:28,ry:10,rx:6,rz:2,dy:2.5,time:'3:40 PM',msg:'Done yet?'},
-   {t0:11.75,t1:14.9,ty:.5,side:'out',x:90,y:40,ry:-12,rx:6,rz:-2,dy:3,time:'3:41 PM',msg:'Still charging.'}]},
- P4:{end:['Front row','Back seat'],bubbles:[],caption:{t0:.2,ty:.55,t1:3.9,txt:'You drive 2 hours for the view'},callout:{t0:25.6,t1:27.7,txt:'The view',top:43}},
- P2:{end:['Front row','Lunch break'],bubbles:[],caption:{t0:.2,ty:.55,t1:4.2,txt:'Your lunch break has the best seat in town'}}
+   {t0:10.0,t1:16.0,ty:.4,side:'in',x:7,y:28,ry:10,rx:6,rz:2,dy:2.5,time:'3:40 PM',msg:'Done yet?'},
+   {t0:12.85,t1:16.0,ty:.5,side:'out',x:90,y:40,ry:-12,rx:6,rz:-2,dy:3,time:'3:41 PM',msg:'Still charging.'}]},
+ P4:{end:['Best','view','in town'],bubbles:[],caption:{t0:.2,ty:.55,t1:3.9,txt:'You drive 2 hours for the view'},callout:{t0:25.6,t1:27.7,txt:'The view',top:43}},
+ P2:{end:['Best','seat','in town'],bubbles:[],caption:{t0:.2,ty:.55,t1:4.2,txt:'Your lunch break has the best seat in town'}}
 };
 const ICON={play:'<svg viewBox="0 0 16 16"><path d="M4 2.5v11l9.5-5.5z"/></svg>',pause:'<svg viewBox="0 0 16 16"><path d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"/></svg>',
  snd0:'<svg viewBox="0 0 16 16"><path d="M2 6h3l4-3.5v11L5 10H2z"/><path d="M11 5.5l4 5M15 5.5l-4 5" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>',
@@ -356,14 +356,14 @@ function setup(id){
   if(F.callout){S.co=document.createElement('div');S.co.className='payoff';if(F.callout.top){S.co.style.bottom='auto';S.co.style.top=F.callout.top+'%'}S.co.innerHTML=`<div class="line">${lineCol(F.callout.txt)}</div>`;ov.appendChild(S.co)}else S.co=null;
   S.ef=makeEF(null,F.end);ov.appendChild(S.ef);S.F=F}
  S.render=render;render();
- const dur=()=>v.duration||20,tot=()=>dur()+EFD;
+ const dur=()=>(S.F&&S.F.endAt)||v.duration||20,tot=()=>dur()+EFD;
  const efE=()=>S.drag||S.paused?S.hold:(performance.now()-S.endT)/1000;
  function seek(pos){pos=cl(pos,0,tot()-0.01);
   if(pos<dur()){S.ending=false;ph.classList.remove('ending');v.currentTime=pos}
   else{S.ending=true;ph.classList.add('ending');S.hold=pos-dur();S.endT=performance.now()-S.hold*1000;v.pause();if(v.currentTime<dur()-0.1)v.currentTime=dur()-0.04}}
  const fmt=x=>{x=Math.max(0,x);return Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0')};
  function setPP(){bP.innerHTML=S.paused?ICON.play:ICON.pause}
- function tick(){const c=v.currentTime,F=S.F,e=S.ending?efE():0,pos=S.ending?dur()+e:c;
+ function tick(){if(!S.ending&&!S.drag&&S.F.endAt&&v.currentTime>=S.F.endAt){S.ending=true;S.endT=performance.now();ph.classList.add('ending');v.pause()}const c=v.currentTime,F=S.F,e=S.ending?efE():0,pos=S.ending?dur()+e:c;
   fill.style.width=(pos/tot()*100)+'%';hd.style.left=(pos/tot()*100)+'%';efz.style.width=(EFD/tot()*100)+'%';tm.textContent=fmt(pos);
   S.els.forEach(el=>{const o=el._o,on=c>=o.t0&&c<o.t1&&!S.ending;el.classList.toggle('on',on);
    const typed=c>=o.t0+o.ty;el.querySelector('.ty').style.display=typed?'none':'flex';el.querySelector('.msg').style.display=typed?'inline':'none';
