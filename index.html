@@ -258,8 +258,8 @@ footer{margin-top:96px;padding-top:28px;border-top:1px solid var(--line);display
 <!-- END FRAME -->
 <section>
  <div class="efopt">
-  <div><div class="k">04 &nbsp;·&nbsp; End frame</div><h2 style="margin-top:14px;font-size:46px"><span style="font-weight:300">Two ways</span> in<span class="dot">.</span></h2>
-  <p class="lead" style="margin-top:18px;font-size:17px">Every film fades to black and ends on the same mark. Two ways for it to arrive. <b style="color:#fff">Buffer:</b> the loading ring, the universal sign of waiting for something to play, closes and drops into place as the full stop. <b style="color:#fff">Typing:</b> the three dots from the messages settle into one. Choose one to see it in all four films.</p></div>
+  <div><div class="k">04 &nbsp;·&nbsp; End frame</div><h2 style="margin-top:14px;font-size:46px"><span style="font-weight:300">The</span> end frame<span class="dot">.</span></h2>
+  <p class="lead" style="margin-top:18px;font-size:17px">Every film fades to black and lands on a line that ends on the blue dot, with BMW ConnectedDrive underneath. Each route arrives its own way. <b style="color:#fff">Take your time.</b> The three typing dots from the messages settle into one: “Worth the wait.” <b style="color:#fff">POV:</b> the loading ring, the sign of something about to play, closes into the full stop: “Best view in town.” and “Best seat in town.”</p></div>
   <div class="efpair" id="efpair"></div>
  </div>
 </section>
@@ -289,12 +289,12 @@ function makeEF(style,lines){style=style||EFS;
   const R=el.getBoundingClientRect(),P=pd.getBoundingClientRect();
   const cx=R.width/2,cy=lk.offsetTop+lk.offsetHeight*0.55,tx=P.left-R.left+P.width/2,ty=P.top-R.top+P.height/2,dsz=pd.offsetWidth;
   let wL=0,wB=0,dotS=0;
-  if(style==='buffer'){const big=R.width*0.13;const m=ease((k-1.45)/0.45);const size=big+(dsz-big)*m;
-   fx.style.cssText=`position:absolute;width:${size}px;height:${size}px;left:${cx+(tx-cx)*m-size/2}px;top:${cy+(ty-cy)*m-size/2}px;opacity:${k<0?0:(m>=1?0:Math.min(1,k/0.25))}`;
-   const arc=fx.querySelector('.arc'),core=fx.querySelector('.core');const grow=ease((k-0.7)/0.7);
-   arc.setAttribute('stroke-dasharray',`${20+80*grow} 100`);arc.style.transformOrigin='50% 50%';arc.style.transform=`rotate(${k*420}deg)`;
-   core.setAttribute('r',String(43*ease((k-1.3)/0.25)));
-   dotS=m>=1?1:0;wL=ease((k-1.55)/0.5);wB=ease((k-1.75)/0.5)}
+  if(style==='buffer'){const big=R.width*0.13;const m=ease((k-0.8)/0.32);const size=big+(dsz-big)*m;
+   fx.style.cssText=`position:absolute;width:${size}px;height:${size}px;left:${cx+(tx-cx)*m-size/2}px;top:${cy+(ty-cy)*m-size/2}px;opacity:${k<0?0:(m>=1?0:Math.min(1,k/0.15))}`;
+   const arc=fx.querySelector('.arc'),core=fx.querySelector('.core');const grow=ease((k-0.15)/0.5);
+   arc.setAttribute('stroke-dasharray',`${25+75*grow} 100`);arc.style.transformOrigin='50% 50%';arc.style.transform=`rotate(${k*560}deg)`;
+   core.setAttribute('r',String(43*ease((k-0.62)/0.2)));
+   dotS=m>=1?1:0;wL=ease((k-0.85)/0.4);wB=ease((k-1.0)/0.4)}
   if(style==='typing'){const ds=dsz*1.35,gap=ds*0.6,m=ease((k-1.25)/0.5);
    const x0=cx-(ds*3+gap*2)/2;const ds2=ds+(dsz-ds)*m;
    fx.style.cssText=`position:absolute;left:0;top:0;width:100%;height:100%;opacity:${k<0?0:(m>=1?0:Math.min(1,k/0.25))}`;
@@ -303,7 +303,7 @@ function makeEF(style,lines){style=style||EFS;
     d.style.cssText=`position:absolute;width:${ds2}px;height:${ds2}px;border-radius:50%;background:#1C69D4;left:${x-ds2/2}px;top:${y-ds2/2}px;opacity:${i===0?1:1-m}`});
    dotS=m>=1?1:0;wL=ease((k-1.35)/0.5);wB=ease((k-1.55)/0.5)}
   word(wl,wL);word(wb,wB);if(w2)word(w2,wB);pd.style.transform=`scale(${dotS})`;
-  const f2=ease((k-2.3)/0.5);[sub,bm,lg].forEach(x=>x.style.opacity=f2)};
+  const f2=ease((k-(style==='buffer'?1.6:2.3))/0.5);[sub,bm,lg].forEach(x=>x.style.opacity=f2)};
  return el}
 // ---------- bubbles
 function bubble(o){const el=document.createElement('div');el.className='bub '+o.side;const right=o.side==='out';
@@ -312,18 +312,18 @@ function bubble(o){const el=document.createElement('div');el.className='bub '+o.
  el._o=o;return el}
 const tf=(o,k)=>`perspective(70cqw) rotateX(${o.rx||0}deg) rotateY(${o.ry||0}deg) rotateZ(${o.rz||0}deg) translate(${(o.dx||0)*k}cqw,${-(o.dy||2)*k}cqw)`;
 const FILMS={
- P3:{bubbles:[
+ P3:{ef:'typing',bubbles:[
    {t0:9.1,t1:13.7,ty:.45,side:'in',x:8,y:26,ry:10,rx:6,rz:3,dy:3,time:'4:20 PM',msg:'5 more mins!'},
    {t0:10.8,t1:13.7,ty:.5,side:'out',x:90,y:40,ry:-10,rx:6,rz:-2,dy:3,time:'4:20 PM',msg:'Cool!'},
    {t0:17.0,t1:22.6,ty:.45,side:'in',x:8,y:26,ry:10,rx:6,rz:2,dy:2.5,time:'4:52 PM',msg:'Coming back now!'},
    {t0:18.8,t1:22.6,ty:.5,side:'out',x:90,y:40,ry:-10,rx:6,rz:-2,dy:3,time:'4:52 PM',msg:'Take your time.'}]},
- P1:{endAt:23.1,bubbles:[
+ P1:{ef:'typing',endAt:23.1,bubbles:[
    {t0:3.3,t1:7.9,ty:.55,side:'in',x:7,y:18,ry:8,rx:4,rz:-2,dy:3,time:'3:10 PM',msg:'Done shopping. How long does the car need?'},
    {t0:5.1,t1:7.9,ty:.5,side:'out',x:88,y:36,ry:-14,rx:6,rz:-4,dy:3,dx:-1,time:'3:11 PM',msg:'About 25 mins.'},
    {t0:10.0,t1:16.0,ty:.4,side:'in',x:7,y:28,ry:10,rx:6,rz:2,dy:2.5,time:'3:40 PM',msg:'Done yet?'},
    {t0:12.85,t1:16.0,ty:.5,side:'out',x:90,y:40,ry:-12,rx:6,rz:-2,dy:3,time:'3:41 PM',msg:'Still charging.'}]},
- P4:{end:['Best','view','in town'],bubbles:[],caption:{t0:.2,ty:.55,t1:3.9,txt:'You drive 2 hours for the view'},callout:{t0:25.6,t1:27.7,txt:'The view',top:43}},
- P2:{end:['Best','seat','in town'],bubbles:[],caption:{t0:.2,ty:.55,t1:4.2,txt:'Your lunch break has the best seat in town'}}
+ P4:{ef:'buffer',end:['Best','view','in town'],bubbles:[],caption:{t0:.2,ty:.55,t1:3.9,txt:'You drive 2 hours for the view'},callout:{t0:25.6,t1:27.7,txt:'The view',top:43}},
+ P2:{ef:'buffer',end:['Best','seat','in town'],bubbles:[],caption:{t0:.2,ty:.55,t1:4.2,txt:'Your lunch break has front row seats'}}
 };
 const ICON={play:'<svg viewBox="0 0 16 16"><path d="M4 2.5v11l9.5-5.5z"/></svg>',pause:'<svg viewBox="0 0 16 16"><path d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"/></svg>',
  snd0:'<svg viewBox="0 0 16 16"><path d="M2 6h3l4-3.5v11L5 10H2z"/><path d="M11 5.5l4 5M15 5.5l-4 5" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>',
@@ -354,7 +354,7 @@ function setup(id){
   if(F.caption){S.cap=document.createElement('div');S.cap.className='capt';S.cap.style.top='27cqw';
    S.cap.innerHTML=`<div class="pov"><i></i>POV</div><div class="ty"><i></i><i></i><i></i></div><div class="lineWrap"><div class="line">${lineDot(F.caption.txt)}</div></div>`;ov.appendChild(S.cap)}else S.cap=null;
   if(F.callout){S.co=document.createElement('div');S.co.className='payoff';if(F.callout.top){S.co.style.bottom='auto';S.co.style.top=F.callout.top+'%'}S.co.innerHTML=`<div class="line">${lineCol(F.callout.txt)}</div>`;ov.appendChild(S.co)}else S.co=null;
-  S.ef=makeEF(null,F.end);ov.appendChild(S.ef);S.F=F}
+  S.ef=makeEF(F.ef,F.end);ov.appendChild(S.ef);S.F=F}
  S.render=render;render();
  const dur=()=>(S.F&&S.F.endAt)||v.duration||20,tot=()=>dur()+EFD;
  const efE=()=>S.drag||S.paused?S.hold:(performance.now()-S.endT)/1000;
@@ -386,12 +386,11 @@ function setup(id){
  new IntersectionObserver(en=>{S.vis=en[0].isIntersecting;if(S.vis&&(!FOC||FOC===S)){if(!S.ending&&!S.paused)v.play().catch(()=>{})}else if(!S.vis)v.pause()},{threshold:.3}).observe(ph);
  requestAnimationFrame(tick);S.seek=seek;S.restart=restart;S.bS=bS;ALL.push(S);return S}
 window.PL={P3:setup('P3'),P1:setup('P1'),P4:setup('P4'),P2:setup('P2')};
-// ---------- end frame options
+// ---------- end frame demos, one per route
 const pair=document.getElementById('efpair'),loops=[];
-[['buffer','Buffer'],['typing','Typing']].forEach(([st,name])=>{const fig=document.createElement('figure');
- fig.innerHTML=`<div class="ph"><div class="ov"></div></div><figcaption><h3>${name}</h3><button data-st="${st}" class="${st===EFS?'on':''}">${st===EFS?'Showing in the films':'Show in the films'}</button></figcaption>`;pair.appendChild(fig);
- const ef=makeEF(st);fig.querySelector('.ov').appendChild(ef);loops.push(ef)});
-pair.querySelectorAll('[data-st]').forEach(b=>b.onclick=()=>{EFS=b.dataset.st;pair.querySelectorAll('[data-st]').forEach(x=>{const on=x===b;x.classList.toggle('on',on);x.textContent=on?'Showing in the films':'Show in the films'});ALL.forEach(S=>S.render())});
+[['typing',null,'Take your time.','Typing'],['buffer',['Best','view','in town'],'POV:','Loading']].forEach(([st,lines,route,name])=>{const fig=document.createElement('figure');
+ fig.innerHTML=`<div class="ph"><div class="ov"></div></div><figcaption><h3>${name}</h3><span class="k">${route} films</span></figcaption>`;pair.appendChild(fig);
+ const ef=makeEF(st,lines);fig.querySelector('.ov').appendChild(ef);loops.push(ef)});
 const t0=performance.now();(function lp(){const e=((performance.now()-t0)/1000)%(EFD+0.8);loops.forEach(x=>x.upd(e));requestAnimationFrame(lp)})();
 </script>
 </body></html>
