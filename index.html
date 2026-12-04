@@ -189,6 +189,9 @@ body{max-width:1480px}
 .efpair figcaption button.on{background:var(--blue);border-color:var(--blue)}
 .colc{display:inline-block;position:relative;width:.2em;height:.62em;margin-inline-start:.06em}
 .colc i{position:absolute;left:0;width:.2em;height:.2em;border-radius:50%;background:var(--blue)}.colc i:first-child{bottom:.36em}.colc i:last-child{bottom:0}
+.lk2.st{flex-direction:column;align-items:flex-start;line-height:1.02}
+.lk2.st .wb{margin-inline-start:0}.lk2.st .r2{display:inline-flex;align-items:baseline}
+.lk2.st .wl .dotc{width:.2em;height:.2em}
 .wtw2{display:inline-flex;align-items:baseline;line-height:1;white-space:nowrap;letter-spacing:-.03em}
 .wtw2 .wl{font-weight:300}.wtw2 .wb{font-weight:700;margin-inline-start:.22em}
 .wtw2 .pd{display:inline-block;width:.2em;height:.2em;border-radius:50%;background:var(--blue);margin-inline-start:.05em}
@@ -265,7 +268,7 @@ footer{margin-top:96px;padding-top:28px;border-top:1px solid var(--line);display
 <footer><span>BMW Middle East &nbsp;·&nbsp; ConnectedDrive Video &amp; TV &nbsp;·&nbsp; Worth the wait</span><span>Serviceplan Middle East &nbsp;·&nbsp; 27 November 2026</span></footer>
 
 <script>
-const BMW="assets/img/bmw-roundel.png";const EFD=5;
+const BMW="assets/img/bmw-roundel.svg";const EFD=5;
 const T={ft:'Video & TV with BMW ConnectedDrive.',leg:'Available only when parked. Availability varies by model and market.'};
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const lineDot=txt=>esc(txt)+'<span class="dotc"></span>';
@@ -273,9 +276,10 @@ const lineCol=txt=>esc(txt)+'<span class="colc"><i></i><i></i></span>';
 const cl=(x,a,b)=>Math.max(a,Math.min(b,x)),ease=x=>1-Math.pow(1-cl(x,0,1),3),back=x=>{x=cl(x,0,1);const c=1.9;return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
 let EFS='buffer';
 // ---------- end frame: shared lockup, two ways in
-function makeEF(style){style=style||EFS;
+function makeEF(style,lines){style=style||EFS;
  const el=document.createElement('div');el.className='ef ef2';
- el.innerHTML=`<span class="lk2"><span class="wl">Worth the</span> <span class="wb">wait</span><span class="pdot"></span></span><div class="sub">${esc(T.ft)}</div><img class="bmw" src="${BMW}"><div class="leg">${esc(T.leg)}</div><div class="fx"></div>`;
+ const lk0=lines?`<span class="lk2 st"><span class="wl">${esc(lines[0])}<span class="dotc"></span></span><span class="r2"><span class="wb">${esc(lines[1])}</span><span class="pdot"></span></span></span>`:`<span class="lk2"><span class="wl">Worth the</span> <span class="wb">wait</span><span class="pdot"></span></span>`;
+ el.innerHTML=lk0+`<div class="sub">${esc(T.ft)}</div><img class="bmw" src="${BMW}"><div class="leg">${esc(T.leg)}</div><div class="fx"></div>`;
  const fx=el.querySelector('.fx'),pd=el.querySelector('.pdot'),wl=el.querySelector('.wl'),wb=el.querySelector('.wb'),lk=el.querySelector('.lk2');
  const sub=el.querySelector('.sub'),bm=el.querySelector('.bmw'),lg=el.querySelector('.leg');
  if(style==='buffer')fx.innerHTML='<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="6"/><circle class="arc" cx="50" cy="50" r="40" fill="none" stroke="#1C69D4" stroke-width="6" stroke-linecap="round" pathLength="100" stroke-dasharray="20 100"/><circle class="core" cx="50" cy="50" r="0" fill="#1C69D4"/></svg>';
@@ -318,8 +322,8 @@ const FILMS={
    {t0:5.1,t1:7.9,ty:.5,side:'out',x:88,y:36,ry:-14,rx:6,rz:-4,dy:3,dx:-1,time:'3:11 PM',msg:'About 25 mins.'},
    {t0:10.0,t1:14.9,ty:.4,side:'in',x:7,y:28,ry:10,rx:6,rz:2,dy:2.5,time:'3:40 PM',msg:'Done yet?'},
    {t0:11.75,t1:14.9,ty:.5,side:'out',x:90,y:40,ry:-12,rx:6,rz:-2,dy:3,time:'3:41 PM',msg:'Still charging.'}]},
- P4:{bubbles:[],caption:{t0:.2,ty:.55,t1:3.9,txt:'You drive 2 hours for the view'},callout:{t0:25.6,t1:27.7,txt:'The view',top:43}},
- P2:{bubbles:[],caption:{t0:.2,ty:.55,t1:4.2,txt:'Your lunch break has the best seat in town'}}
+ P4:{end:['Front row','Back seat'],bubbles:[],caption:{t0:.2,ty:.55,t1:3.9,txt:'You drive 2 hours for the view'},callout:{t0:25.6,t1:27.7,txt:'The view',top:43}},
+ P2:{end:['Front row','Lunch break'],bubbles:[],caption:{t0:.2,ty:.55,t1:4.2,txt:'Your lunch break has the best seat in town'}}
 };
 const ICON={play:'<svg viewBox="0 0 16 16"><path d="M4 2.5v11l9.5-5.5z"/></svg>',pause:'<svg viewBox="0 0 16 16"><path d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"/></svg>',
  snd0:'<svg viewBox="0 0 16 16"><path d="M2 6h3l4-3.5v11L5 10H2z"/><path d="M11 5.5l4 5M15 5.5l-4 5" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>',
@@ -350,7 +354,7 @@ function setup(id){
   if(F.caption){S.cap=document.createElement('div');S.cap.className='capt';S.cap.style.top='27cqw';
    S.cap.innerHTML=`<div class="pov"><i></i>POV</div><div class="ty"><i></i><i></i><i></i></div><div class="lineWrap"><div class="line">${lineDot(F.caption.txt)}</div></div>`;ov.appendChild(S.cap)}else S.cap=null;
   if(F.callout){S.co=document.createElement('div');S.co.className='payoff';if(F.callout.top){S.co.style.bottom='auto';S.co.style.top=F.callout.top+'%'}S.co.innerHTML=`<div class="line">${lineCol(F.callout.txt)}</div>`;ov.appendChild(S.co)}else S.co=null;
-  S.ef=makeEF();ov.appendChild(S.ef);S.F=F}
+  S.ef=makeEF(null,F.end);ov.appendChild(S.ef);S.F=F}
  S.render=render;render();
  const dur=()=>v.duration||20,tot=()=>dur()+EFD;
  const efE=()=>S.drag||S.paused?S.hold:(performance.now()-S.endT)/1000;
