@@ -116,7 +116,8 @@ section{padding:72px 0 0;border-top:1px solid var(--line);margin-top:72px}
 .ef{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0}
 .ef .wtw{font-size:11cqw;color:#fff}
 .ef .sub{transition:none;margin-top:5cqw;font-size:3.3cqw;color:rgba(255,255,255,.8);text-align:center}
-.ef .bmw{position:absolute;bottom:22cqw;width:11cqw;height:11cqw;opacity:.95}
+.ef .bmw{position:absolute;left:50%;top:50%;width:13.2cqw;height:13.2cqw;margin:-6.6cqw 0 0 -6.6cqw;opacity:0}
+.ef .st1{display:flex;flex-direction:column;align-items:center}
 .ef .leg{position:absolute;bottom:9cqw;left:8cqw;right:8cqw;text-align:center;font-size:2.3cqw;color:rgba(255,255,255,.55)}
 .payoff{position:absolute;left:7cqw;right:7cqw;bottom:34cqw;opacity:0;transition:opacity .5s,transform .8s cubic-bezier(.2,.8,.2,1);transform:translateY(3cqw)}
 .payoff.on{opacity:1;transform:none}
@@ -259,7 +260,7 @@ footer{margin-top:96px;padding-top:28px;border-top:1px solid var(--line);display
 <section>
  <div class="efopt">
   <div><div class="k">04 &nbsp;·&nbsp; End frame</div><h2 style="margin-top:14px;font-size:46px"><span style="font-weight:300">The</span> end frame<span class="dot">.</span></h2>
-  <p class="lead" style="margin-top:18px;font-size:17px">Every film fades to black and lands on a line that ends on the blue dot, with BMW ConnectedDrive underneath. Each route arrives its own way. <b style="color:#fff">Take your time.</b> The three typing dots from the messages settle into one: “Worth the wait.” <b style="color:#fff">POV:</b> the loading ring, the sign of something about to play, closes into the full stop: “Best view in town.” and “Best seat in town.”</p></div>
+  <p class="lead" style="margin-top:18px;font-size:17px">Every film fades to black and lands on a line that ends on the blue dot, with the Video &amp; TV call to action underneath, then clears for the BMW logo. Each route arrives its own way. <b style="color:#fff">Take your time.</b> The three typing dots from the messages settle into one: “Worth the wait.” <b style="color:#fff">POV:</b> the loading ring, the sign of something about to play, closes into the full stop: “Best view in town.” and “Best seat in town.”</p></div>
   <div class="efpair" id="efpair"></div>
  </div>
 </section>
@@ -268,8 +269,8 @@ footer{margin-top:96px;padding-top:28px;border-top:1px solid var(--line);display
 <footer><span>BMW Middle East &nbsp;·&nbsp; ConnectedDrive Video &amp; TV &nbsp;·&nbsp; Worth the wait</span><span>Serviceplan Middle East &nbsp;·&nbsp; 27 November 2026</span></footer>
 
 <script>
-const BMW="assets/img/bmw-roundel.svg";const EFD=5;
-const T={ft:'Video & TV with BMW ConnectedDrive.',leg:'Available only when parked. Availability varies by model and market.'};
+const BMW="assets/img/bmw-roundel.svg";const EFD=6.6;
+const T={ft:'Watch now with Video & TV on BMW ConnectedDrive.',leg:'Available only when parked. Availability varies by model and market.'};
 const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const lineDot=txt=>esc(txt)+'<span class="dotc"></span>';
 const lineCol=txt=>esc(txt)+'<span class="colc"><i></i><i></i></span>';
@@ -279,13 +280,14 @@ let EFS='buffer';
 function makeEF(style,lines){style=style||EFS;
  const el=document.createElement('div');el.className='ef ef2';
  const lk0=lines?`<span class="lk2"><span class="wl">${esc(lines[0])}</span> <span class="wb">${esc(lines[1])}</span> <span class="wl wl2" style="margin-inline-start:.22em">${esc(lines[2])}</span><span class="pdot"></span></span>`:`<span class="lk2"><span class="wl">Worth the</span> <span class="wb">wait</span><span class="pdot"></span></span>`;
- el.innerHTML=lk0+`<div class="sub">${esc(T.ft)}</div><img class="bmw" src="${BMW}"><div class="leg">${esc(T.leg)}</div><div class="fx"></div>`;
+ el.innerHTML=`<div class="st1">`+lk0+`<div class="sub">${esc(T.ft)}</div></div><img class="bmw" src="${BMW}"><div class="leg">${esc(T.leg)}</div><div class="fx"></div>`;
  const fx=el.querySelector('.fx'),pd=el.querySelector('.pdot'),wl=el.querySelector('.wl'),wb=el.querySelector('.wb'),w2=el.querySelector('.wl2'),lk=el.querySelector('.lk2');
- const sub=el.querySelector('.sub'),bm=el.querySelector('.bmw'),lg=el.querySelector('.leg');
+ const st1=el.querySelector('.st1'),sub=el.querySelector('.sub'),bm=el.querySelector('.bmw'),lg=el.querySelector('.leg');
  if(style==='buffer')fx.innerHTML='<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="6"/><circle class="arc" cx="50" cy="50" r="40" fill="none" stroke="#1C69D4" stroke-width="6" stroke-linecap="round" pathLength="100" stroke-dasharray="20 100"/><circle class="core" cx="50" cy="50" r="0" fill="#1C69D4"/></svg>';
  if(style==='typing')fx.innerHTML='<i class="td"></i><i class="td"></i><i class="td"></i>';
  const word=(w,p)=>{w.style.opacity=p;w.style.filter=`blur(${(1-p)*8}px)`;w.style.transform=`translateY(${(1-p)*0.08}em)`};
- el.upd=e=>{el.style.opacity=e<0.95?0:ease((e-0.95)/0.25);const k=e-1.2;
+ const D0=style==='buffer'?0.15:0.95,D1=style==='buffer'?0.3:1.2;
+ el.upd=e=>{el.style.opacity=e<D0?0:ease((e-D0)/0.25);const k=e-D1;
   const R=el.getBoundingClientRect(),P=pd.getBoundingClientRect();
   const cx=R.width/2,cy=lk.offsetTop+lk.offsetHeight*0.55,tx=P.left-R.left+P.width/2,ty=P.top-R.top+P.height/2,dsz=pd.offsetWidth;
   let wL=0,wB=0,dotS=0;
@@ -303,7 +305,8 @@ function makeEF(style,lines){style=style||EFS;
     d.style.cssText=`position:absolute;width:${ds2}px;height:${ds2}px;border-radius:50%;background:#1C69D4;left:${x-ds2/2}px;top:${y-ds2/2}px;opacity:${i===0?1:1-m}`});
    dotS=m>=1?1:0;wL=ease((k-1.35)/0.5);wB=ease((k-1.55)/0.5)}
   word(wl,wL);word(wb,wB);if(w2)word(w2,wB);pd.style.transform=`scale(${dotS})`;
-  const f2=ease((k-(style==='buffer'?1.6:2.3))/0.5);[sub,bm,lg].forEach(x=>x.style.opacity=f2)};
+  const s2=style==='buffer'?1.6:2.3,f2=ease((k-s2)/0.5);sub.style.opacity=f2;lg.style.opacity=f2;
+  const out=ease((k-s2-1.7)/0.45);st1.style.opacity=1-out;fx.style.visibility=out>0?'hidden':'';bm.style.opacity=ease((k-s2-2.1)/0.5)*0.95};
  return el}
 // ---------- bubbles
 function bubble(o){const el=document.createElement('div');el.className='bub '+o.side;const right=o.side==='out';
@@ -314,16 +317,14 @@ const tf=(o,k)=>`perspective(70cqw) rotateX(${o.rx||0}deg) rotateY(${o.ry||0}deg
 const FILMS={
  P3:{ef:'typing',bubbles:[
    {t0:9.1,t1:13.7,ty:.45,side:'in',x:8,y:26,ry:10,rx:6,rz:3,dy:3,time:'4:20 PM',msg:'5 more mins!'},
-   {t0:10.8,t1:13.7,ty:.5,side:'out',x:90,y:40,ry:-10,rx:6,rz:-2,dy:3,time:'4:20 PM',msg:'Cool!'},
-   {t0:17.0,t1:22.6,ty:.45,side:'in',x:8,y:26,ry:10,rx:6,rz:2,dy:2.5,time:'4:52 PM',msg:'Coming back now!'},
    {t0:18.8,t1:22.6,ty:.5,side:'out',x:90,y:40,ry:-10,rx:6,rz:-2,dy:3,time:'4:52 PM',msg:'Take your time.'}]},
  P1:{ef:'typing',endAt:23.1,bubbles:[
    {t0:3.3,t1:7.9,ty:.55,side:'in',x:7,y:18,ry:8,rx:4,rz:-2,dy:3,time:'3:10 PM',msg:'Done shopping. How long does the car need?'},
    {t0:5.1,t1:7.9,ty:.5,side:'out',x:88,y:36,ry:-14,rx:6,rz:-4,dy:3,dx:-1,time:'3:11 PM',msg:'About 25 mins.'},
    {t0:10.0,t1:16.0,ty:.4,side:'in',x:7,y:28,ry:10,rx:6,rz:2,dy:2.5,time:'3:40 PM',msg:'Done yet?'},
    {t0:12.85,t1:16.0,ty:.5,side:'out',x:90,y:40,ry:-12,rx:6,rz:-2,dy:3,time:'3:41 PM',msg:'Still charging.'}]},
- P4:{ef:'buffer',end:['Best','view','in town'],bubbles:[],caption:{t0:.2,ty:.55,t1:3.9,txt:'You drive 2 hours for the view'},callout:{t0:25.6,t1:27.7,txt:'The view',top:43}},
- P2:{ef:'buffer',end:['Best','seat','in town'],bubbles:[],caption:{t0:.2,ty:.55,t1:4.2,txt:'Your lunch break has front row seats'}}
+ P4:{ef:'buffer',fade:0.7,end:['Best','view','in town'],bubbles:[],caption:{t0:.2,ty:.55,t1:3.9,txt:'You drive 2 hours for the view'},callout:{t0:25.6,t1:27.7,txt:'The view',top:43}},
+ P2:{ef:'buffer',fade:0.7,end:['Best','seat','in town'],bubbles:[],caption:{t0:.2,ty:.55,t1:4.2,txt:'Your lunch break has front row seats'}}
 };
 const ICON={play:'<svg viewBox="0 0 16 16"><path d="M4 2.5v11l9.5-5.5z"/></svg>',pause:'<svg viewBox="0 0 16 16"><path d="M3.5 2.5h3v11h-3zM9.5 2.5h3v11h-3z"/></svg>',
  snd0:'<svg viewBox="0 0 16 16"><path d="M2 6h3l4-3.5v11L5 10H2z"/><path d="M11 5.5l4 5M15 5.5l-4 5" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>',
@@ -370,6 +371,7 @@ function setup(id){
    const k=on?Math.min(1,(c-o.t0)/3):0;el.style.transform=on?tf(o,k):`${tf(o,0)} scale(.6)`});
   if(S.cap){S.cap.classList.toggle('on',c>=F.caption.t0&&c<F.caption.t1&&!S.ending);S.cap.classList.toggle('rev',c>=F.caption.t0+F.caption.ty)}
   if(S.co)S.co.classList.toggle('on',c>=F.callout.t0&&c<(F.callout.t1||99)&&!S.ending);
+  if(F.fade&&v.duration){v.style.transition='none';v.style.opacity=S.ending?0:cl((v.duration-c)/F.fade,0,1)}
   S.ef.upd(S.ending?e:0);if(!S.ending)S.ef.style.opacity=0;
   if(S.ending&&!S.drag&&!S.paused&&e>EFD&&(!FOC||FOC===S))restart();
   requestAnimationFrame(tick)}
